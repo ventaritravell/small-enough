@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small enough</title>
+<meta name="description" content="The story of plastic, from an ancient sea to a living cell.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Hanken+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="art" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<a class="logo" href="#top">Small enough</a>
+<nav aria-label="Timeline">
+  <a href="#c1"><span>Ancient sea</span></a><a href="#c2"><span>Invention</span></a><a href="#c3"><span>Wear</span></a><a href="#c4"><span>Breakdown</span></a><a href="#c5"><span>Everywhere</span></a>
+</nav>
+<main>
+  <section data-scene="hero" data-in="float" id="top"><div class="words hero">
+    <h1>Small enough</h1>
+    <p class="lede"><span>Plastic is a long chain. Follow it from an ancient sea to the last place you'd look.</span></p>
+  </div></section>
+
+  <section data-scene="sea" data-in="float" data-ch="1" id="c1"><div class="words">
+    <p class="date" style="--n:11">200,000,000<small>years ago, give or take</small></p>
+    <h2>It starts with something alive.</h2>
+    <p>Long before us, the sea was full of plankton and algae. They caught sunlight, lived a short while, and died.</p>
+  </div></section>
+  <section data-scene="buried" data-in="sink" data-ch="1"><div class="words top">
+    <h2>They sank. Mud covered them.</h2>
+    <p>Layer on layer, for millions of years. In swamps, plants were buried too. No air got in, so they never fully rotted away.</p>
+  </div></section>
+  <section data-scene="oil" data-in="press" data-ch="1"><div class="words right">
+    <h2>Heat and weight turned them into oil.</h2>
+    <p>Crude oil and natural gas are what's left of that ancient life. Nearly all plastic is made from them.</p>
+    <button class="big" id="press">Hold to add heat and weight</button>
+    <p class="count" id="pressSay">0 years</p>
+  </div></section>
+
+  <section data-scene="firsts" data-in="flip" data-ch="2" id="c2"><div class="words">
+    <p class="date" id="firstDate" style="--n:4">1869</p>
+    <h2>It began with a billiard ball.</h2>
+    <p>Balls were carved from elephant ivory. Someone went looking for something else.</p>
+    <div class="picks" id="firstPicks"></div><p class="fact" id="firstFact" aria-live="polite"></p>
+  </div></section>
+  <section data-scene="boom" data-in="drop" data-ch="2"><div class="words">
+    <p class="date" id="boomDate" style="--n:4">1950</p>
+    <h2>Then we couldn't stop.</h2>
+    <p>After the war it was cheap, light and everywhere. It made cars, clothes and medicine affordable for ordinary people.</p>
+    <label class="slide"><span>Move through the years</span><input type="range" id="boomYear" min="1950" max="2019" value="1950"></label>
+    <p class="count" id="boomSay" aria-live="off"></p>
+    <p class="note">Each thing in the pile is 10 million tonnes. Push them around.</p>
+  </div></section>
+  <section data-scene="tiny" data-in="pour" data-ch="2"><div class="words right">
+    <p class="date" style="--n:5">1960s<small>to the 1990s</small></p>
+    <h2>We even made it tiny on purpose.</h2>
+    <p>Beads to scrub your face. Glitter. Pellets called nurdles, ready to melt into bigger things. All of it small enough to slip down the drain. <b>Move the lens to look closer.</b></p>
+    <button class="big" id="squeeze">Hold to squeeze</button>
+    <p class="note">The US banned plastic beads in wash-off products with a law passed in 2015.</p>
+  </div></section>
+
+  <section data-scene="wear" data-in="crumble" data-ch="3" id="c3"><div class="words">
+    <p class="date" style="--n:5">Daily</p>
+    <h2>It wears off while we live.</h2>
+    <p><b>Rub the picture.</b> Then try another one.</p>
+    <div class="picks" id="wearPicks"></div><p class="fact" id="wearFact" aria-live="polite"></p>
+    <button class="big" id="rub">Rub it for me</button>
+    <p class="count" id="wearSay">0 crumbs</p>
+  </div></section>
+
+  <section data-scene="rot" data-in="crumble" data-ch="4" id="c4"><div class="words">
+    <p class="date" id="rotDate" style="--n:7">Day one</p>
+    <h2>One of these goes away.</h2>
+    <p>Microbes eat the apple. They can hardly touch the bag. Sun makes it brittle, waves snap it, animals chew it.</p>
+    <label class="slide"><span>Leave them outside</span><input type="range" id="rotTime" min="0" max="100" value="0"></label>
+    <p class="count" id="rotSay"></p>
+    <p class="note">Nobody has watched for a century, so the later years are a best guess.</p>
+  </div></section>
+  <section data-scene="found" data-in="float" data-ch="4"><div class="words top">
+    <p class="date" style="--n:4">1972</p>
+    <h2>Someone looked in the net.</h2>
+    <p>Scientists were towing for seaweed in the Atlantic. They kept finding little bits of plastic, hundreds of miles from land. <b>Drag the net.</b></p>
+    <p class="count" id="netSay">0 pieces</p>
+  </div></section>
+  <section data-scene="named" data-in="zoom" data-ch="4"><div class="words right">
+    <p class="date" style="--n:4">2004</p>
+    <h2>It got a name. Microplastic.</h2>
+    <p>Any piece smaller than 5 millimetres. The smallest ones, nanoplastics, are far too small to see.</p>
+    <p class="count" id="scaleSay"></p>
+  </div></section>
+
+  <section data-scene="everywhere" data-in="blow" data-ch="5" id="c5"><div class="words">
+    <p class="date" style="--n:5">Today</p>
+    <h2>The wind has it now.</h2>
+    <p>It blows, falls, washes and sinks. Pick a place.</p>
+    <div class="picks" id="placePicks"></div><p class="fact" id="placeFact" aria-live="polite"></p>
+  </div></section>
+  <section data-scene="blood" data-in="rush" data-ch="5"><div class="words">
+    <h2>Then it gets in.</h2>
+    <p>With the dust. With the water. With dinner. Most of it passes straight through. The tiniest pieces may not.</p>
+  </div></section>
+  <section data-scene="cell" data-in="zoom" data-ch="5"><div class="words right">
+    <h2>All the way to a living cell.</h2>
+    <p>In the lab, the smallest pieces slip inside human cells. Life from an ancient sea, back inside something alive. <b>Poke it.</b></p>
+    <p><b>But whose cell is this?</b></p>
+  </div></section>
+  <section data-scene="reveal" data-ch="5" class="long"></section>
+  <section data-scene="you" data-in="float" data-ch="5" class="pull"><div class="words">
+    <p class="date" style="--n:4">You</p>
+    <h2>The whole journey led here.</h2>
+    <p>The sea, the factory, the road, the fish. Tap to see where scientists have found plastic in people.</p>
+    <div class="picks" id="youPicks"></div><div class="fact" id="youFact" aria-live="polite"></div>
+  </div></section>
+</main>
+<footer id="end">
+  <h2 class="end">Small enough</h2>
+  <p class="lede">The sea took 200 million years to make the oil. We got from the first plastic bottle to here in one lifetime.</p>
+  <a class="big" href="#top">Go back to the sea</a>
+  <div class="cols">
+    <div>
+      <h3>What's solid, and what isn't</h3>
+      <p><b>Solid:</b> plastic breaks into tiny pieces, and people eat, drink and breathe them.</p>
+      <p><b>Still argued about:</b> how much stays in the body. The tests are hard, and fat can be mistaken for plastic.</p>
+      <p><b>Not known:</b> whether it makes people ill. In 2022 the World Health Organization said there wasn't enough good evidence to tell, and that cutting plastic pollution was worth doing anyway.</p>
+      <p><b>What I simplified:</b> no single crumb is likely to make this whole trip. I joined up steps that were studied one at a time. Oil formed at many different times, so 200 million years is a round number.</p>
+    </div>
+    <div>
+      <h3>Where the facts come from</h3>
+      <ul>
+        <li>Oil: <a href="https://e-education.psu.edu/png301/node/557">Penn State</a></li>
+        <li>Celluloid: <a href="https://www.sciencehistory.org/stories/magazine/celluloid-the-eternal-substitute/">Science History Institute</a></li>
+        <li>Plastic made each year: <a href="https://ourworldindata.org/plastic-pollution">Our World in Data</a></li>
+        <li>Microbeads: <a href="https://oceanservice.noaa.gov/facts/microplastics.html">NOAA</a> and the <a href="https://www.fda.gov/cosmetics/cosmetics-laws-regulations/microbead-free-waters-act-faqs">FDA</a></li>
+        <li>Tyres and clothes: <a href="https://www.oecd.org/en/publications/policies-to-reduce-microplastics-pollution-in-water_7ec7e5ef-en.html">OECD, 2021</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/27686821/">Napper and Thompson, 2016</a></li>
+        <li>The 1972 discovery: <a href="https://www.scientificamerican.com/article/earth-has-a-hidden-plastic-problem-scientists-are-hunting-it-down/">Scientific American</a></li>
+        <li>The name: <a href="https://tos.org/oceanography/article/the-story-of-plastic-pollution-from-the-distant-ocean-gyres-to-the-global-policy-stage">Oceanography</a></li>
+        <li>Mountains: <a href="https://www.smithsonianmag.com/smart-news/microplastics-found-in-remote-region-frances-pyrenees-180971973/">Smithsonian</a></li>
+        <li>Crops: <a href="https://www.nature.com/articles/s41893-020-0567-9.pdf">Li and others, 2020</a></li>
+        <li>The trench: <a href="https://www.sciencenews.org/article/plastics-remote-places-microplastics-earth-mount-everest">Science News</a></li>
+        <li>Gut: <a href="https://cot.food.gov.uk/sites/default/files/2021-11/COT%20MPs%20Oral%20exposure%20substatement%20Acc%20Version.pdf">UK Committee on Toxicity, 2021</a></li>
+        <li>Cells: <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9824409/">lung cells in the lab, 2022</a></li>
+        <li>Blood: <a href="https://vu.nl/en/news/2022/microplastics-found-in-human-bloodstream">Leslie, 2022</a>. Lungs: <a href="https://pubmed.ncbi.nlm.nih.gov/35364151/">Jenner, 2022</a>. Placenta: <a href="https://doaj.org/article/3161bcaea90d4d56b333d2b38bc6843c">Ragusa, 2021</a></li>
+        <li>Arteries: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11009876/">Marfella, 2024</a>. Brain doubts: <a href="https://scholarlypublications.universiteitleiden.nl/access/item:4287209/download">Nature Medicine, 2025</a></li>
+        <li>Health: <a href="https://www.who.int/publications/i/item/9789240054608">World Health Organization, 2022</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">Drawn with code. No photos and no AI images.</p>
+</footer>
+<script type="module" src="main.js"></script>
+</body>
+</html>
